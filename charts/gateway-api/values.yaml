@@ -21,4 +21,5 @@ gatewayCRDInstaller:
     - gateway.networking.k8s.io_httproutes
     - gateway.networking.k8s.io_referencegrants
     - gateway.networking.k8s.io_grpcroutes
-    - gateway.networking.k8s.io_tlsroutes
+    # TLSRoute only exists in the experimental channel in v1.3.0; add
+    # gateway.networking.k8s.io_tlsroutes here when channel is "experimental".

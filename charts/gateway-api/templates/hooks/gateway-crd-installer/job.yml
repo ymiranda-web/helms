@@ -30,9 +30,10 @@ spec:
         - /bin/sh
         - -c
         - |
+          set -e
           echo "Installing Gateway API CRDs: {{ .Values.gatewayCRDInstaller.version }}/{{ .Values.gatewayCRDInstaller.channel }}"
           {{- range $index, $value := .Values.gatewayCRDInstaller.resources }}
-          kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/gateway-api/v{{ $.Values.gatewayCRDInstaller.version }}/config/crd/{{ $.Values.gatewayCRDInstaller.channel }}/{{ $value }}.yaml
+          kubectl apply --server-side --force-conflicts -f https://raw.githubusercontent.com/kubernetes-sigs/gateway-api/v{{ $.Values.gatewayCRDInstaller.version }}/config/crd/{{ $.Values.gatewayCRDInstaller.channel }}/{{ $value }}.yaml
           {{- end }}
 
           echo "Successfully installed Gateway API CRDs."

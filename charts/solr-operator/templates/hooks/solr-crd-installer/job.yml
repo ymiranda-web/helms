@@ -30,8 +30,9 @@ spec:
         - /bin/sh
         - -c
         - |
+          set -e
           echo "Installing solr API CRDs: {{ .Values.solrCRDInstaller.version }}/{{ .Values.solrCRDInstaller.channel }}"
-          kubectl apply -f https://solr.apache.org/operator/downloads/crds/v{{ $.Values.solrCRDInstaller.version }}/{{ $.Values.solrCRDInstaller.channel }}.yaml
+          kubectl apply --server-side --force-conflicts -f https://solr.apache.org/operator/downloads/crds/v{{ $.Values.solrCRDInstaller.version }}/{{ $.Values.solrCRDInstaller.channel }}.yaml
 
           echo "Successfully installed solr API CRDs."
       restartPolicy: OnFailure
