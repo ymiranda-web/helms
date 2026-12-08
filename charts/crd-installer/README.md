@@ -11,7 +11,8 @@ duplicate or remove existing CRDs.
 ## Features
 
 - Install any set of CRDs from any public URL
-- Idempotent `kubectl apply` — safe to run repeatedly
+- Idempotent server-side `kubectl apply` — safe to run repeatedly, and works with CRDs
+  larger than the 256 KiB annotation limit of client-side apply
 - Helm hooks ensure CRDs exist before the main chart resources
 - Automatic cleanup of hook resources via `hook-delete-policy`
 - Tolerates all node taints (control-plane, NoSchedule, NoExecute) for single-node clusters
@@ -88,7 +89,7 @@ On `helm install` or `helm upgrade`, the chart creates the following resources i
 | `-4` | **ServiceAccount** | Identity for the installer pod |
 | `-3` | **ClusterRole** | Permissions to manage CRDs |
 | `-2` | **ClusterRoleBinding** | Bind SA to ClusterRole |
-| `-1` | **Job** | Downloads and applies CRDs via `kubectl apply -f` |
+| `-1` | **Job** | Downloads and applies CRDs via `kubectl apply --server-side --force-conflicts -f` |
 
 All resources are annotated with:
 
@@ -120,7 +121,7 @@ helm install gateway-api ./charts/crd-installer \
 
 ```bash
 helm install solr-crds ./charts/crd-installer \
-  --set crdInstaller.urls[0]=https://solr.apache.org/operator/downloads/crds/0.9.1/all-with-dependencies.yaml
+  --set crdInstaller.urls[0]=https://solr.apache.org/operator/downloads/crds/v0.9.1/all-with-dependencies.yaml
 ```
 
 ### Install CRDs from a private release artifact (no auth required)

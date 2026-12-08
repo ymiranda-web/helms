@@ -13,7 +13,7 @@ crdInstaller:
   name: crd-installer
 
   # List of URLs pointing to CRD YAML manifests to install.
-  # Each URL is fetched with `kubectl apply -f <url>`.
+  # Each URL is fetched with `kubectl apply --server-side --force-conflicts -f <url>`.
   urls:
     - https://raw.githubusercontent.com/kubernetes-sigs/gateway-api/v1.3.0/config/crd/standard/gateway.networking.k8s.io_gatewayclasses.yaml
     - https://raw.githubusercontent.com/kubernetes-sigs/gateway-api/v1.3.0/config/crd/standard/gateway.networking.k8s.io_gateways.yaml
